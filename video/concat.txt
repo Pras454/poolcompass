@@ -1,0 +1,11 @@
+file 'frames/1-title.png'
+duration 27.52
+file 'frames/2-inputs.png'
+duration 27.52
+file 'frames/3-plan.png'
+duration 27.52
+file 'frames/4-chart.png'
+duration 27.52
+file 'frames/5-close.png'
+duration 27.52
+file 'frames/5-close.png'
