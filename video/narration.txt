@@ -1,0 +1,11 @@
+Liquidity providers usually deposit first, and discover impermanent loss later. PoolCompass flips that order. It is a Solana liquidity position planner, built for the Trading and Financial Markets track of the Long Tail hackathon.
+
+Paste a Solana token mint, and PoolCompass loads the token's real pools from the CoinGecko API: reserve, twenty-four hour volume, and prices. It also verifies the mint on Solana itself, reading decimals and the current slot through JSON R P C, so the on-chain side is live, not decorative.
+
+Then you size the position. Deposit amount, pool fee tier, holding period, and a price move. In this example, one thousand dollars in the SOL U S D C pool, a zero point two five percent fee tier, thirty days, and a fifty percent price move.
+
+The plan is explicit. Your share of the pool. Estimated fee income of about thirty-three dollars, roughly forty percent fee A P R at current volume. Impermanent loss of minus two percent, about twenty dollars. Net versus simply holding: plus twelve dollars eighty-three. And break-even: eighteen point three days of fees to cover that loss.
+
+The scenario curve and table run from minus ninety percent to plus four hundred percent, so you can see exactly where providing liquidity wins, and where holding wins. The model is honest about its limits: constant-product pools, constant volume, no concentrated ranges, no profit promises. The math is unit tested, including the classic anchors: doubling price means minus five point seven percent impermanent loss.
+
+PoolCompass is paper planning only. No wallet connection, no signing, no transactions. Data by CoinGecko API, on-chain reads on Solana, and the risk shown before you deposit, not after.
