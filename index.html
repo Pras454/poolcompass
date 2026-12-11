@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PoolCompass — Solana LP fee vs impermanent-loss planner</title>
+<meta name="description" content="Size a Solana liquidity position before you deposit: CoinGecko pool data, fee income versus impermanent loss, break-even days and price scenarios.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="mark">◐</span> PoolCompass</div>
+  <div class="tag">Solana LP planner · Trading &amp; Financial Markets</div>
+</header>
+
+<main>
+  <section class="hero">
+    <h1>Will the fees beat the impermanent loss?</h1>
+    <p>Pick a Solana token, load its real CoinGecko pools, then size the position.
+       PoolCompass shows fee income, impermanent loss, break-even days and a price-scenario
+       curve <em>before</em> you deposit — paper planning only, no wallet, no signing.</p>
+  </section>
+
+  <section class="panel" aria-label="Position inputs">
+    <div class="grid">
+      <label>Token mint (Solana)
+        <input id="mint" type="text" spellcheck="false"
+               value="So11111111111111111111111111111111111111112">
+      </label>
+      <label>CoinGecko API key (optional, stays in this tab)
+        <input id="apiKey" type="password" autocomplete="off" placeholder="Analyst key for live pools">
+      </label>
+      <label>Position size (USD)
+        <input id="size" type="number" min="10" step="10" value="1000">
+      </label>
+      <label>Pool fee tier (%)
+        <input id="fee" type="number" min="0" step="0.01" value="0.25">
+      </label>
+      <label>Holding period (days)
+        <input id="days" type="number" min="1" step="1" value="30">
+      </label>
+      <label>Price move of token vs pair (%)
+        <input id="move" type="range" min="-90" max="400" step="5" value="50">
+        <span id="moveLabel" class="hint">+50%</span>
+      </label>
+    </div>
+    <div class="presets">
+      <button data-mint="So11111111111111111111111111111111111111112">SOL</button>
+      <button data-mint="EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v">USDC</button>
+      <button data-mint="Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB">USDT</button>
+      <button id="loadBtn" class="primary">Load pools &amp; plan</button>
+    </div>
+    <p id="status" class="hint" role="status"></p>
+  </section>
+
+  <section class="panel" id="poolPanel" hidden>
+    <h2>Pools <span id="poolSource" class="badge"></span></h2>
+    <div id="poolList" class="pools"></div>
+  </section>
+
+  <section class="panel" id="resultPanel" hidden>
+    <h2>Position plan</h2>
+    <div class="cards">
+      <div class="card"><span>Pool</span><strong id="rPool">–</strong><small id="rPoolAddr"></small></div>
+      <div class="card"><span>Reserve (TVL)</span><strong id="rReserve">–</strong><small>CoinGecko pool data</small></div>
+      <div class="card"><span>24h volume</span><strong id="rVolume">–</strong><small id="rTurnover"></small></div>
+      <div class="card"><span>Your pool share</span><strong id="rShare">–</strong><small>of reserve after deposit</small></div>
+      <div class="card"><span>Est. fee income</span><strong id="rFees">–</strong><small id="rFeeApr"></small></div>
+      <div class="card"><span>Impermanent loss</span><strong id="rIl">–</strong><small id="rIlUsd"></small></div>
+      <div class="card"><span>Net vs holding</span><strong id="rNet">–</strong><small>fees minus IL, same period</small></div>
+      <div class="card"><span>Break-even</span><strong id="rBreak">–</strong><small>days of fees to cover this IL</small></div>
+    </div>
+
+    <h3>Price scenarios (net vs holding, USD)</h3>
+    <canvas id="chart" width="920" height="320" aria-label="Scenario chart"></canvas>
+    <div class="tablewrap"><table id="scenarioTable">
+      <thead><tr><th>Price move</th><th>IL %</th><th>IL $</th><th>Fees $</th><th>Net $</th><th>Verdict</th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+    <p class="hint" id="solanaProof"></p>
+    <p class="hint">Model: constant-product (x·y=k) 50/50 position. Fee income assumes 24h volume and
+      reserve stay constant and your share earns the pool fee tier pro-rata. It is a planning
+      estimate, not a promise of profit. Concentrated-liquidity ranges behave differently.</p>
+  </section>
+</main>
+
+<footer>
+  <span>Data by CoinGecko API</span>
+  <span>Solana on-chain reads via JSON-RPC</span>
+  <span>Paper planning only — no wallet connection, no transactions</span>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
